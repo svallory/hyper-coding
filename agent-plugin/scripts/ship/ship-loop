@@ -403,7 +403,8 @@ TRUST_WAIT_S="${SHIP_TRUST_WAIT_S:-10}"
 # cancel". Anything above the header (the echoed launch command, rules) is ignored. The header is the
 # last "Quick safety check:" line at the dialog's left edge (at most two spaces, or a box border). After
 # it there must be exactly the two options "No, exit" and "Yes, I trust this folder" (a leading number is
-# tolerated), as one block set off by blank lines, with one cursor; after the block only blank lines and
+# tolerated; Claude Code 2.1.339 and later say "Yes, I trust this folder and its repository" when the
+# folder is inside a git repository, and both wordings are accepted), as one block set off by blank lines, with one cursor; after the block only blank lines and
 # the footer. A numbered option, another cursor, "Allow", "Do you want", (y/n), or any other text after
 # the options makes it ambiguous.
 trust_state() {
@@ -417,7 +418,7 @@ trust_state() {
       n = 0; cur = 0; curtxt = ""
       for (i = h + 1; i <= NR; i++) {
         t = l[i]
-        if (t ~ /^[ │|]*(❯|>|›)? *([0-9]+\. )?(No, exit|Yes, I trust this folder) *(│|\|)? *$/) {
+        if (t ~ /^[ │|]*(❯|>|›)? *([0-9]+\. )?(No, exit|Yes, I trust this folder( and its repository)?) *(│|\|)? *$/) {
           n++; pos[n] = i
           if (t ~ /^[ │|]*(❯|>|›)/) { cur++; c = t; sub(/^[ │|]*(❯|>|›) *([0-9]+\. )?/, "", c); sub(/ *(│|\|)? *$/, "", c); curtxt = c }
           x = t; sub(/^[ │|]*(❯|>|›)? *([0-9]+\. )?/, "", x); sub(/ *(│|\|)? *$/, "", x); txt[n] = x
@@ -428,7 +429,7 @@ trust_state() {
       if (pos[2] < NR && !blank(l[pos[2] + 1])) { print "ambiguous"; exit }
       for (i = pos[2] + 1; i <= NR; i++)
         if (!blank(l[i]) && l[i] !~ /^ *(│|\|)? *(Enter to confirm( · Esc to cancel)?|Esc to cancel) *(│|\|)? *$/) { print "ambiguous"; exit }
-      print (curtxt == "Yes, I trust this folder" ? "yes" : "other")
+      print (curtxt ~ /^Yes, I trust this folder( and its repository)?$/ ? "yes" : "other")
     }'
 }
 
