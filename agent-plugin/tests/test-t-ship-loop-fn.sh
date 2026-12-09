@@ -294,7 +294,9 @@ assert_fails "fresh_result: a marker without a verdict is not fresh" fresh_resul
 # --- trust_state: the real captures, and the cases it must never answer -------------------------------
 loop_fn trust_state
 # mutation: any of the awk checks (n != 2, cur != 1, the blank-line checks, the footer whitelist, the numbered-line rule)
-for f in medium narrow wide; do
+# repo-*: the wording of Claude Code 2.1.339 and later for a folder inside a git repository ("...and its
+# repository", plus two lines of prose), built from a reported screen, not captured here.
+for f in medium narrow wide repo; do
   assert_eq "trust_state: $f capture, cursor on No" "other" "$(trust_state <"$TRUSTFIX/$f-before.txt")"
   assert_eq "trust_state: $f capture, cursor on Yes" "yes" "$(trust_state <"$TRUSTFIX/$f-after-down.txt")"
 done
@@ -314,6 +316,10 @@ assert_eq "trust_state: a footer that only starts like the real one" "ambiguous"
 assert_eq "trust_state: the real footer, boxed" "other" "$(sed 's/^\( *\)\(Enter to confirm.*\)$/\1│ \2 │/' "$NB" | trust_state)"
 assert_eq "trust_state: two cursors" "ambiguous" "$(sed 's/^   Yes, I trust this folder$/ ❯ Yes, I trust this folder/' "$NB" | trust_state)"
 assert_eq "trust_state: no cursor" "ambiguous" "$(sed 's/^ ❯ No, exit$/   No, exit/' "$NB" | trust_state)"
+RB="$TRUSTFIX/repo-before.txt"
+assert_eq "trust_state: an option that only starts like the repository wording" "ambiguous" "$(sed 's/and its repository$/and its repository and its parent/' "$RB" | trust_state)"
+assert_eq "trust_state: a truncated repository wording" "ambiguous" "$(sed 's/and its repository$/and its/' "$RB" | trust_state)"
+assert_eq "trust_state: the repository wording, cursor on Yes, numbered" "yes" "$(sed -e 's/^ ❯ No, exit$/   1. No, exit/' -e 's/^   Yes, I trust this folder and its repository$/ ❯ 2. Yes, I trust this folder and its repository/' "$RB" | trust_state)"
 
 # --- trust_dialog: scripted reads, no pane ---------------------------------------------------------------
 loop_fn trust_dialog

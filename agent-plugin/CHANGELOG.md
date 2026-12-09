@@ -3,6 +3,15 @@
 Changes to the hyper agent plugin. The plugin version in
 `.claude-plugin/plugin.json` is bumped separately, at release.
 
+## Unreleased
+
+### Fixed
+
+- ship answers Claude Code's workspace-trust dialog again on Claude Code
+  2.1.339 and later. For a folder inside a git repository the option now reads
+  "Yes, I trust this folder and its repository"; ship did not recognise it,
+  sent no key, and parked the unit as `DIALOG`. Both wordings are accepted.
+
 ## 0.8.2 — 2026-11-21
 
 ### Changed
