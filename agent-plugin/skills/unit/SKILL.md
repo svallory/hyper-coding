@@ -85,12 +85,12 @@ not a control: do not send keys or close anything from here. Teardown is
 `land`'s job.
 
 The one exception: a DIALOG park on Claude Code's workspace-trust dialog, which
-ship could not answer itself. Read the pane first. Only if it shows "Quick
-safety check…" with exactly the options "No, exit" and "Yes, I trust this
-folder", send `ship-mux send --ref <ref> --to <agent> --keys down`, read the
-pane again, and send `--keys enter` only when `❯` is on "Yes, I trust this
-folder". Then `ship-unit resume <ref>` with no answer. Those two keys, for that
-dialog, are all this allows. Any other dialog (a permission prompt, "Do you want
+ship could not answer itself. Read the pane. Only if it shows "Quick
+safety check…" with only the options "No, exit" and "Yes, I trust this
+folder" (or "…and its repository"), send `ship-mux send --ref <ref> --to
+<agent> --keys down`, read the pane again, and send `--keys enter` only when
+`❯` is on Yes. Then `ship-unit resume <ref>` with no answer. Those two keys,
+for that dialog, are all this allows. Any other dialog (a permission prompt, "Do you want
 to proceed?", anything else) belongs to the operator: send no keys, ask them.
 Never call the multiplexer directly.
 
