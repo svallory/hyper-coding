@@ -3,7 +3,7 @@
 Changes to the hyper agent plugin. The plugin version in
 `.claude-plugin/plugin.json` is bumped separately, at release.
 
-## Unreleased
+## 0.8.3 — 2026-12-08
 
 ### Fixed
 
